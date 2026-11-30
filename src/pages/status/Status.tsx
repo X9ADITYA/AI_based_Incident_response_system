@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
 import { CheckCircle2, AlertTriangle, XCircle, Clock, Activity, Shield } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { APP_NAME } from '@/lib/constants'
 

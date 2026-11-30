@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  RadarChart, PolarGrid, PolarAngleAxis, Radar, Legend, PieChart, Pie, Cell,
+  RadarChart, PolarGrid, PolarAngleAxis, Radar, Legend,
 } from 'recharts'
 import { TrendingUp, Users, Award, BarChart2, Download } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'

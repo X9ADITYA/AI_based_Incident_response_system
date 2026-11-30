@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import {
-  Building2, Key, Shield, CreditCard, Bell, Palette, Users,
+  Building2, Key, Shield, CreditCard, Bell, Users,
   Copy, RefreshCw, Plus, Trash2, Check, Eye, EyeOff, ChevronRight,
 } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -14,7 +13,6 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { useAuthStore } from '@/store/authStore'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
@@ -32,7 +30,6 @@ const MOCK_ROLES = [
 ]
 
 export default function Settings() {
-  const user = useAuthStore((s) => s.user)
   const [showKey, setShowKey] = useState<string | null>(null)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
   const [orgName, setOrgName] = useState('SkillMatrix Pro')

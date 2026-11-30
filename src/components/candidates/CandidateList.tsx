@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { MapPin, Briefcase, Star, ChevronRight } from 'lucide-react'
 import { StatusBadge } from '@/components/common/StatusBadge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { cn, getInitials, generateAvatarColor, formatRelativeTime } from '@/lib/utils'
+import { cn, getInitials, generateAvatarColor } from '@/lib/utils'
 import type { Candidate } from '@/types'
 
 interface Props {

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { MoreHorizontal, Pencil, Archive, Users, Clock, BarChart3, Copy, Trash2 } from 'lucide-react'
 import { StatusBadge } from '@/components/common/StatusBadge'

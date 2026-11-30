@@ -21,6 +21,8 @@ export default function Assessments() {
   const total = data?.total ?? 0
   const totalPages = data?.totalPages ?? 1
   const page = filters.page ?? 1
+  const start = total === 0 ? 0 : ((page - 1) * (filters.pageSize ?? 10)) + 1
+  const end = Math.min(page * (filters.pageSize ?? 10), total)
 
   const updateFilters = (f: Partial<FilterParams>) =>
     setFilters((prev) => ({ ...prev, ...f }))
@@ -59,7 +61,7 @@ export default function Assessments() {
           {/* Pagination */}
           <div className="flex items-center justify-between px-1">
             <p className="text-xs text-muted-foreground">
-              Showing {((page - 1) * (filters.pageSize ?? 10)) + 1}–{Math.min(page * (filters.pageSize ?? 10), total)} of {total} assessments
+              Showing {start}–{end} of {total} assessments
             </p>
             <div className="flex gap-1">
               <Button
