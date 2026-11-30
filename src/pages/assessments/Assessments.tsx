@@ -35,7 +35,32 @@ export default function Assessments() {
         title="Assessments"
         description={`${total} assessment${total !== 1 ? 's' : ''} in your library`}
       >
-        <Button variant="outline" size="sm" className="gap-1.5">
+        <Button
+          variant="outline"
+          size="sm"
+          className="gap-1.5"
+          onClick={() => {
+            const rows = [
+              ['Title', 'Category', 'Difficulty', 'Status', 'Candidates', 'Completion', 'Average Score'],
+              ...assessments.map((assessment) => [
+                assessment.title,
+                assessment.category,
+                assessment.difficulty,
+                assessment.status,
+                String(assessment.candidates),
+                `${assessment.completionRate}%`,
+                `${assessment.avgScore}%`,
+              ]),
+            ]
+            const csv = rows.map((row) => row.map((value) => `"${value.replace(/"/g, '""')}"`).join(',')).join('\n')
+            const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+            const link = document.createElement('a')
+            link.href = url
+            link.download = 'assessments.csv'
+            link.click()
+            URL.revokeObjectURL(url)
+          }}
+        >
           <Download className="h-3.5 w-3.5" /> Export
         </Button>
         <Button size="sm" className="gap-1.5" onClick={() => setCreateOpen(true)}>

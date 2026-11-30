@@ -140,7 +140,7 @@ export default function Login() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <Label htmlFor="password">Password</Label>
-                <button type="button" className="text-xs text-primary hover:underline">Forgot password?</button>
+                <button type="button" className="text-xs text-primary hover:underline" onClick={() => window.alert('Contact your organization administrator to reset your password.')}>Forgot password?</button>
               </div>
               <Input
                 id="password"
@@ -183,7 +183,7 @@ export default function Login() {
 
           <p className="text-center text-xs text-muted-foreground">
             Don't have an account?{' '}
-            <a href="#" className="text-primary font-medium hover:underline">Contact Sales</a>
+            <a href="mailto:sales@skillmatrix.pro" className="text-primary font-medium hover:underline">Contact Sales</a>
           </p>
 
           <p className="text-center text-[10px] text-muted-foreground/60">

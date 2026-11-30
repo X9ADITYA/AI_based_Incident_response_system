@@ -19,10 +19,16 @@ export async function fetchCandidateById(id: string): Promise<Candidate> {
 
 export async function inviteCandidate(data: { name: string; email: string; assessmentId: string }): Promise<Candidate> {
   await mockDelay()
+  if (!data.name.trim()) throw new Error('Candidate name is required')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error('Enter a valid email address')
+  if (!data.assessmentId) throw new Error('Select an assessment')
+  if (_candidates.some((candidate) => candidate.email.toLowerCase() === data.email.trim().toLowerCase())) {
+    throw new Error('A candidate with this email already exists')
+  }
   const newCandidate: Candidate = {
-    id: `cand-${String(_candidates.length + 1).padStart(3, '0')}`,
-    name: data.name,
-    email: data.email,
+    id: `cand-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+    name: data.name.trim(),
+    email: data.email.trim().toLowerCase(),
     avatar: null,
     phone: '',
     role: '',

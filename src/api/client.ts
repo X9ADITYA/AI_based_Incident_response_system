@@ -47,6 +47,16 @@ export function applyFilters<T extends Record<string, unknown>>(
   if (params.status) result = result.filter((i) => i.status === params.status)
   if (params.category) result = result.filter((i) => i.category === params.category)
   if (params.difficulty) result = result.filter((i) => i.difficulty === params.difficulty)
+  if (params.dateFrom) result = result.filter((i) => String(i.createdAt ?? i.invitedAt ?? '') >= params.dateFrom!)
+  if (params.dateTo) result = result.filter((i) => String(i.createdAt ?? i.invitedAt ?? '') <= params.dateTo!)
+  if (params.sortBy) {
+    const direction = params.sortOrder === 'desc' ? -1 : 1
+    result.sort((a, b) => {
+      const av = a[params.sortBy!]
+      const bv = b[params.sortBy!]
+      return String(av ?? '').localeCompare(String(bv ?? '')) * direction
+    })
+  }
   return result
 }
 

@@ -20,7 +20,7 @@ export async function fetchAssessmentById(id: string): Promise<Assessment> {
 export async function createAssessment(data: Partial<Assessment>): Promise<Assessment> {
   await mockDelay()
   const newItem: Assessment = {
-    id: `asmt-${String(_assessments.length + 1).padStart(3, '0')}`,
+    id: `asmt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
     title: data.title ?? 'Untitled Assessment',
     category: data.category ?? 'Frontend Development',
     difficulty: data.difficulty ?? 'Intermediate',

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import { MoreHorizontal, Pencil, Archive, Users, Clock, BarChart3, Copy, Trash2 } from 'lucide-react'
 import { StatusBadge } from '@/components/common/StatusBadge'
 import { Badge } from '@/components/ui/badge'
@@ -7,7 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { cn } from '@/lib/utils'
 import { DIFFICULTY_COLORS } from '@/lib/constants'
 import { toast } from '@/hooks/use-toast'
-import { useDeleteAssessment, useUpdateAssessment } from '@/hooks/useAssessments'
+import { useCreateAssessment, useDeleteAssessment, useUpdateAssessment } from '@/hooks/useAssessments'
 import type { Assessment } from '@/types'
 
 interface Props {
@@ -16,17 +17,33 @@ interface Props {
 }
 
 export function AssessmentTable({ assessments, isLoading }: Props) {
+  const navigate = useNavigate()
   const deleteAssessment = useDeleteAssessment()
   const updateAssessment = useUpdateAssessment()
+  const createAssessment = useCreateAssessment()
 
   const handleArchive = (a: Assessment) => {
-    updateAssessment.mutate({ id: a.id, data: { status: 'archived' } })
-    toast({ title: 'Archived', description: `"${a.title}" has been archived.` })
+    updateAssessment.mutate(
+      { id: a.id, data: { status: 'archived' } },
+      { onSuccess: () => toast({ title: 'Archived', description: `"${a.title}" has been archived.` }) }
+    )
   }
 
   const handleDelete = (a: Assessment) => {
-    deleteAssessment.mutate(a.id)
-    toast({ title: 'Deleted', description: `"${a.title}" has been removed.` })
+    deleteAssessment.mutate(a.id, {
+      onSuccess: () => toast({ title: 'Deleted', description: `"${a.title}" has been removed.` }),
+      onError: (error) => toast({ title: 'Could not delete assessment', description: error.message, variant: 'destructive' }),
+    })
+  }
+
+  const handleDuplicate = (a: Assessment) => {
+    createAssessment.mutate(
+      { ...a, title: `${a.title} (Copy)`, status: 'draft', candidates: 0, completionRate: 0, avgScore: 0 },
+      {
+        onSuccess: () => toast({ title: 'Duplicated', description: `"${a.title}" was copied as a draft.` }),
+        onError: (error) => toast({ title: 'Could not duplicate assessment', description: error.message, variant: 'destructive' }),
+      }
+    )
   }
 
   if (isLoading) {
@@ -125,9 +142,17 @@ export function AssessmentTable({ assessments, isLoading }: Props) {
                     <DropdownMenuContent align="end" className="w-44">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem><Pencil className="mr-2 h-3.5 w-3.5" /> Edit</DropdownMenuItem>
-                      <DropdownMenuItem><Copy className="mr-2 h-3.5 w-3.5" /> Duplicate</DropdownMenuItem>
-                      <DropdownMenuItem><Users className="mr-2 h-3.5 w-3.5" /> View Candidates</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => {
+                        const status = a.status === 'active' ? 'draft' : 'active'
+                        updateAssessment.mutate(
+                          { id: a.id, data: { status } },
+                          { onSuccess: () => toast({ title: status === 'active' ? 'Published' : 'Moved to draft', description: `"${a.title}" was updated.` }) }
+                        )
+                      }}>
+                        <Pencil className="mr-2 h-3.5 w-3.5" /> {a.status === 'active' ? 'Move to Draft' : 'Publish'}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleDuplicate(a)}><Copy className="mr-2 h-3.5 w-3.5" /> Duplicate</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate('/candidates')}><Users className="mr-2 h-3.5 w-3.5" /> View Candidates</DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={() => handleArchive(a)}>
                         <Archive className="mr-2 h-3.5 w-3.5" /> Archive
